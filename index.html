@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RealMaster 卖房AI - 未来已至</title>
+    
+    <!-- 引入 Google Fonts: 混合使用 Noto Sans (现代) 和 Playfair Display (典雅) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* 字体定义 */
+        .font-sans-cn { font-family: 'Noto Sans SC', sans-serif; }
+        .font-serif-en { font-family: 'Playfair Display', serif; }
+        
+        /* 隐藏滚动条但保留功能 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 独家标签：悬挂式设计 */
+        .exclusive-badge {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-bottom-left-radius: 8px;
+            box-shadow: -2px 2px 8px rgba(220, 38, 38, 0.3);
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        /* 英雄区背景文字浮动动画 */
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.15; }
+            50% { transform: translateY(-15px) scale(1.05); opacity: 0.25; }
+        }
+        .bg-text-anim {
+            animation: floatText 10s ease-in-out infinite;
+        }
+
+        /* 输入框聚焦光效 */
+        .input-glow:focus-within {
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2), 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 价值观板块装饰线 */
+        .value-divider {
+            background: linear-gradient(90deg, transparent, #ef4444, transparent);
+        }
+    </style>
+</head>
+<body class="font-sans-cn text-gray-800 bg-[#F5F7FA] antialiased">
+
+    <div class="max-w-[480px] mx-auto bg-white min-h-screen relative shadow-2xl overflow-hidden">
+        
+        <!-- === Hero Section: 未来已至 === -->
+        <header class="relative h-[85vh] w-full flex flex-col justify-between overflow-hidden bg-[#0B1120]">
+            
+            <!-- 背景图：更具到来感的城市大道视角 -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2144&auto=format&fit=crop" 
+                     class="w-full h-full object-cover opacity-70 mix-blend-overlay"
+                     alt="Future City Arrival">
+                <!-- 渐变遮罩 -->
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0B1120]/80 via-[#0B1120]/40 to-[#0B1120]"></div>
+            </div>
+
+            <!-- 背景大字：未来已至 (融入背景，更有质感) -->
+            <div class="absolute top-1/4 left-0 right-0 text-center z-0 pointer-events-none select-none overflow-hidden">
+                <h2 class="text-[7rem] font-black text-white bg-text-anim leading-none tracking-tighter mix-blend-soft-light blur-[1px] opacity-20">
+                    未来<br>已至
+                </h2>
+            </div>
+
+            <!-- 顶部文案 -->
+            <div class="relative z-10 pt-14 px-6 text-center">
+                <div class="inline-block border border-white/20 px-3 py-1 rounded-full mb-4 bg-white/5 backdrop-blur-sm">
+                    <p class="text-red-500 font-bold tracking-[0.2em] text-[10px] uppercase">The Future of Real Estate</p>
+                </div>
+                <h1 class="text-white text-3xl font-bold tracking-wider leading-relaxed drop-shadow-2xl">
+                    卖房交给<br>
+                    <span class="text-5xl block mt-3 font-serif-en italic bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-400">RealMaster</span>
+                    卖房AI
+                </h1>
+            </div>
+
+            <!-- 底部核心交互区 (输入框 + 按钮) -->
+            <div class="relative z-10 w-full px-6 pb-12">
+                <!-- 装饰性箭头 -->
+                <div class="flex justify-center mb-6">
+                    <div class="animate-bounce text-white/50">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-xl border border-white/20 p-5 rounded-2xl shadow-2xl relative overflow-hidden">
+                    <!-- 卡片光效 -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-red-500/20 rounded-full blur-3xl"></div>
+
+                    <!-- 输入框 -->
+                    <div class="input-glow bg-white rounded-xl flex items-center p-1 mb-3 transition-shadow duration-300 relative z-10">
+                        <div class="pl-3 text-gray-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <input type="text" placeholder="Enter your property address" class="w-full p-3 text-gray-800 bg-transparent outline-none text-sm font-medium placeholder-gray-400">
+                    </div>
+
+                    <!-- CTA 按钮 -->
+                    <button onclick="openLeadModal()" class="w-full bg-gradient-to-r from-[#D93025] to-[#b91c1c] hover:from-red-600 hover:to-red-800 active:scale-95 transition-all text-white font-bold text-lg py-4 rounded-xl shadow-lg flex items-center justify-center group relative z-10">
+                        <span>卖房就找房大师</span>
+                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                    
+                    <p class="text-center text-white/40 text-[10px] mt-3 tracking-wide relative z-10 font-serif-en">
+                        * DATA POWERED BY REALMASTER AI ENGINE
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- === 独家卖点卡片 (垂直堆叠) === -->
+        <section class="py-12 px-5 space-y-6 relative -mt-6 z-20">
+            
+            <!-- 卡片 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] border border-gray-100 relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+                <div class="absolute top-0 right-0 exclusive-badge">独家</div>
+                <div class="flex items-baseline mb-1">
+                    <h3 class="text-xl font-bold text-gray-900">卖房平台最大化曝光</h3>
+                </div>
+                <p class="text-[10px] text-red-500 font-bold uppercase tracking-widest mb-4">Maximum Exposure</p>
+                <ul class="space-y-3">
+                    <li class="flex items-start text-sm text-gray-600 leading-relaxed">
+                        <span class="text-red-500 mr-2 mt-0.5 font-bold">✓</span>
+                        覆盖全网主流房产平台，流量无死角截获。
+                    </li>
+                    <li class="flex items-start text-sm text-gray-600 leading-relaxed">
+                        <span class="text-red-500 mr-2 mt-0.5 font-bold">✓</span>
+                        多渠道同步分发，让您的房源被更多买家看见。
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 卡片 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] border border-gray-100 relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+                <div class="absolute top-0 right-0 exclusive-badge">独家</div>
+                <div class="flex items-baseline mb-1">
+                    <h3 class="text-xl font-bold text-gray-900">手术刀式广告展示</h3>
+                </div>
+                <p class="text-[10px] text-red-500 font-bold uppercase tracking-widest mb-4">Surgical Precision Ads</p>
+                <ul class="space-y-3">
+                    <li class="flex items-start text-sm text-gray-600 leading-relaxed">
+                        <span class="text-red-500 mr-2 mt-0.5 font-bold">✓</span>
+                        精准定位潜在买家，不浪费每一次曝光机会。
+                    </li>
+                    <li class="flex items-start text-sm text-gray-600 leading-relaxed">
+                        <span class="text-red-500 mr-2 mt-0.5 font-bold">✓</span>
+                        针对性广告投放策略，直击买家痛点。
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 卡片 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] border border-gray-100 relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+                <div class="absolute top-0 right-0 exclusive-badge">独家</div>
+                <div class="flex items-baseline mb-1">
+                    <h3 class="text-xl font-bold text-gray-900">大数据和AI分析工具</h3>
+                </div>
+                <p class="text-[10px] text-red-500 font-bold uppercase tracking-widest mb-4">Big Data & AI Analytics</p>
+                <ul class="space-y-3">
+                    <li class="flex items-start text-sm text-gray-600 leading-relaxed">
+                        <span class="text-red-500 mr-2 mt-0.5 font-bold">✓</span>
+                        实时市场数据分析，定价更科学，出手更快速。
+                    </li>
+                    <li class="flex items-start text-sm text-gray-600 leading-relaxed">
+                        <span class="text-red-500 mr-2 mt-0.5 font-bold">✓</span>
+                        AI 智能匹配买家画像，缩短成交周期。
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- === 价值观 (重新设计：参考图1形式，黑底红线风格) === -->
+        <section class="py-16 px-6 bg-[#0F1115] text-white relative overflow-hidden">
+            <!-- 装饰背景 -->
+            <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+            <div class="absolute bottom-0 right-0 w-40 h-40 bg-red-600 rounded-full blur-[80px] opacity-10"></div>
+            
+            <div class="text-center mb-12 relative z-10">
+                <span class="text-red-500 text-[10px] font-bold tracking-[0.4em] uppercase">Core Values</span>
+                <h3 class="text-2xl font-bold mt-2 font-serif-en italic">我们相信这三件事</h3>
+                <div class="w-8 h-1 bg-red-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="space-y-10 relative z-10 max-w-sm mx-auto">
+                <!-- Item 1 -->
+                <div class="flex flex-col items-center text-center group">
+                    <p class="text-3xl font-bold tracking-wide text-white group-hover:text-red-500 transition-colors duration-300">最强曝光，精准展示</p>
+                    <p class="text-xs text-gray-500 mt-2 font-serif-en tracking-wider italic">Exposure & Precision</p>
+                </div>
+                
+                <!-- Divider -->
+                <div class="w-full h-px value-divider opacity-30"></div>
+
+                <!-- Item 2 -->
+                <div class="flex flex-col items-center text-center group">
+                    <p class="text-3xl font-bold tracking-wide text-white group-hover:text-red-500 transition-colors duration-300">真实数据，冷静判断</p>
+                    <p class="text-xs text-gray-500 mt-2 font-serif-en tracking-wider italic">Data & Judgment</p>
+                </div>
+
+                <!-- Divider -->
+                <div class="w-full h-px value-divider opacity-30"></div>
+
+                <!-- Item 3 -->
+                <div class="flex flex-col items-center text-center group">
+                    <p class="text-3xl font-bold tracking-wide text-white group-hover:text-red-500 transition-colors duration-300">专业操守，团队精神</p>
+                    <p class="text-xs text-gray-500 mt-2 font-serif-en tracking-wider italic">Integrity & Teamwork</p>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        </section>
+
+        <!-- === 客户反馈 (横向滑动 Carousel) === -->
+        <section class="py-16 bg-white overflow-hidden">
+            <div class="px-6 mb-8 flex justify-between items-end">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 font-serif-en italic">Client Feedback</h3>
+                    <p class="text-gray-400 text-xs mt-1 tracking-wider uppercase">Swipe to view more</p>
+                </div>
+                <!-- 箭头指示 -->
+                <div class="flex space-x-3 text-gray-300">
+                    <span class="block w-2 h-2 rounded-full bg-red-500"></span>
+                    <span class="block w-2 h-2 rounded-full bg-gray-300"></span>
+                    <span class="block w-2 h-2 rounded-full bg-gray-300"></span>
+                </div>
+            </div>
+
+            <!-- 滑动容器 -->
+            <div class="flex overflow-x-auto hide-scrollbar px-6 space-x-4 pb-8 snap-x snap-mandatory">
+                
+                <!-- Feedback 1 -->
+                <div class="min-w-[85%] bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_5px_20px_rgba(0,0,0,0.05)] snap-center flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-[#D93025] text-xs mb-4 space-x-1">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4 text-justify font-sans-cn">
+                            “这真的是我用过最高效的卖房服务！之前我的房子挂了半年都无人问津，房大师的大数据分析重新定位，加上‘手术刀式’精准推广，短短两周就收到了满意的报价。”
+                        </p>
+                    </div>
+                    <div class="flex items-center mt-2 border-t border-gray-50 pt-4">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 text-white flex items-center justify-center font-bold text-xs">李</div>
+                        <div class="ml-3">
+                            <p class="text-sm font-bold text-gray-900">李先生</p>
+                            <p class="text-[10px] text-gray-400 uppercase">Owner, Vancouver</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback 2 -->
+                <div class="min-w-[85%] bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_5px_20px_rgba(0,0,0,0.05)] snap-center flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-[#D93025] text-xs mb-4 space-x-1">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4 text-justify font-sans-cn">
+                            “RealMaster的AI估价非常准。原本我对市场没底，但他们给出的数据报告非常详尽，让我对定价很有信心。最后成交价甚至比我预期的还要高一点。”
+                        </p>
+                    </div>
+                    <div class="flex items-center mt-2 border-t border-gray-50 pt-4">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 text-white flex items-center justify-center font-bold text-xs">W</div>
+                        <div class="ml-3">
+                            <p class="text-sm font-bold text-gray-900">Sarah Wang</p>
+                            <p class="text-[10px] text-gray-400 uppercase">Owner, Richmond</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback 3 -->
+                <div class="min-w-[85%] bg-white rounded-2xl p-6 border border-gray-100 shadow-[0_5px_20px_rgba(0,0,0,0.05)] snap-center flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-[#D93025] text-xs mb-4 space-x-1">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-4 text-justify font-sans-cn">
+                            “整个过程非常省心，不需要我操心各种繁琐的广告投放。他们的团队很专业，反馈也很及时，是一次非常愉快的合作体验。”
+                        </p>
+                    </div>
+                    <div class="flex items-center mt-2 border-t border-gray-50 pt-4">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 text-white flex items-center justify-center font-bold text-xs">陈</div>
+                        <div class="ml-3">
+                            <p class="text-sm font-bold text-gray-900">陈女士</p>
+                            <p class="text-[10px] text-gray-400 uppercase">Owner, Burnaby</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- === 底部悬浮 CTA === -->
+        <div class="h-24"></div>
+        <footer class="fixed bottom-0 left-0 right-0 p-4 z-50 max-w-[480px] mx-auto pointer-events-none">
+            <!-- 渐变遮罩，防止内容突兀 -->
+            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white via-white/90 to-transparent"></div>
+            
+            <button onclick="openLeadModal()" class="pointer-events-auto relative w-full bg-[#D93025] hover:bg-red-700 active:scale-95 transition-all text-white font-bold text-lg py-3.5 rounded-xl shadow-[0_8px_25px_rgba(217,48,37,0.4)] flex items-center justify-center">
+                <span>立即联系房大师</span>
+                <span class="ml-2">→</span>
+            </button>
+        </footer>
+
+    </div>
+
+    <!-- === Modal (表单) === -->
+    <div id="leadModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onclick="closeLeadModal()"></div>
+        <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl p-6 transform transition-transform translate-y-full duration-300 ease-out md:max-w-[480px] md:mx-auto md:relative md:top-1/2 md:-translate-y-1/2 md:rounded-2xl" id="modalPanel">
+            
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-900 font-serif-en italic">Get Started</h3>
+                <button onclick="closeLeadModal()" class="p-2 bg-gray-100 rounded-full text-gray-500 hover:text-gray-800">✕</button>
+            </div>
+
+            <form onsubmit="submitForm(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Property Address</label>
+                    <input type="text" value="1234 West Broadway, Vancouver" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 outline-none text-gray-800 font-medium transition-all focus:ring-2 focus:ring-red-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Phone Number</label>
+                    <input type="tel" value="+1 (604) 555-0199" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 outline-none text-gray-800 font-medium transition-all focus:ring-2 focus:ring-red-100">
+                </div>
+
+                <button type="submit" class="w-full bg-[#D93025] text-white font-bold text-lg py-4 rounded-xl mt-4 shadow-lg active:scale-95 transition-transform">
+                    确认提交
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('leadModal');
+        const modalPanel = document.getElementById('modalPanel');
+
+        function openLeadModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalPanel.classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function closeLeadModal() {
+            modalPanel.classList.add('translate-y-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Processing...";
+            btn.classList.add('opacity-75');
+            setTimeout(() => {
+                btn.innerText = "Sent Successfully!";
+                btn.classList.replace('bg-[#D93025]', 'bg-green-600');
+                setTimeout(() => {
+                    closeLeadModal();
+                    btn.innerText = originalText;
+                    btn.classList.replace('bg-green-600', 'bg-[#D93025]');
+                    btn.classList.remove('opacity-75');
+                }, 1500);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
